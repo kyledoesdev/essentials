@@ -20,6 +20,19 @@ final class TimezoneService
             ?? $this->fallback();
     }
 
+    /**
+     * The timezone to show dates in. A guest gets the app's own unless `lookup_guests` is on,
+     * because looking up every visitor and crawler fills the cache with one entry per address.
+     */
+    public function forDisplay(): string
+    {
+        $user = Auth::user();
+
+        return $this->normalize($user?->timezone)
+            ?? (! is_null($user) || config('essentials.timezone.lookup_guests') ? $this->fromIpAddress() : null)
+            ?? $this->fallback();
+    }
+
     private function fromIpAddress(): ?string
     {
         $ip = request()->ip();
