@@ -10,9 +10,9 @@ composer require kyledoesdev/essentials
 
 ### Features
 
-**Timezone detection** — `timezone()` resolves the timezone for the current request from the authenticated user, an IP geo lookup, then `config('app.timezone')`. Results are cached per IP address.
+**Timezone detection** — `timezone()` resolves the timezone for the current request from the authenticated user, an IP geo lookup, then `config('app.timezone')`. Results are cached per IP address. Call it when you mean to look someone up, such as at signup to save their timezone.
 
-**Carbon macro** — `Carbon::parse($date)->inUserTimezone()` shifts an instance into that timezone.
+**Carbon macro** — `Carbon::parse($date)->inUserTimezone()` shifts an instance into the signed-in user's timezone. Guests get `config('app.timezone')` with no IP lookup, so crawlers and one-off visitors don't fill the cache with one entry per address. Set `TIMEZONE_LOOKUP_GUESTS=true` to look guests up by IP as before.
 
 **Action generator** — `php artisan make:action CreateUserAction` scaffolds action classes into `app/Actions`.
 
